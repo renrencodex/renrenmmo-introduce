@@ -1,4 +1,14 @@
 import type { Metadata } from 'next';
+import { GAME_VERSION, INTRO_PATH } from '../lib/game-release.mjs';
 import './style.css';
-export const metadata: Metadata = { metadataBase: new URL('https://renrencodex.com'), title: '人人大陆｜开源页游教学与二次开发｜人人Codex', description: '从一款能玩的3D MMO开始，理解架构、运行源码、修改玩法，在人人Codex开发自己的网页游戏。', alternates: { canonical: '/renrenmmo' }, openGraph: { images: ['/assets/share.webp'], title: '人人大陆 · 从冒险者到创造者' } };
+
+const title = '人人大陆｜奇幻冒险3D网页MMO｜人人Codex';
+const description = `探索《裂隙余烬》的两大阵营与中桥巨龙，查阅${GAME_VERSION}玩家图鉴，在人人Codex学习架构、修改玩法和开发页游。`;
+export const metadata: Metadata = {
+  metadataBase: new URL('https://renrencodex.com'),
+  title, description,
+  icons: { icon: { url: '/assets/favicon.svg', type: 'image/svg+xml' } },
+  alternates: { canonical: INTRO_PATH },
+  openGraph: { title, description, url: INTRO_PATH, images: ['/assets/share.webp'] },
+};
 export default function Layout({children}:{children:React.ReactNode}) { return <html lang="zh-CN"><body>{children}</body></html> }

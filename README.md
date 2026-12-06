@@ -1,6 +1,11 @@
 # 人人大陆介绍专页
 
-采用人人大陆深绿、古铜金主题，面向开源教学与二次开发。页面包含实机介绍、架构模块导读、移动同步示意、人人Codex上手步骤、第一次修改练习、其他页游需求模板以及双平台源码入口。
+《人人大陆》是人人Codex开发的奇幻冒险3D网页MMO。介绍站沿用游戏的深绿与古铜金配色，面向玩家和想在人人Codex上修改游戏的开发者。
+
+| 页面 | 路由 | 内容 |
+| --- | --- | --- |
+| 游戏介绍 | `/renrenmmo/` | 《裂隙余烬》、1–30 级成长、中桥巨龙与传奇附魔、实机记录、架构和开源开发教程 |
+| 玩家图鉴 | `/renrenmmo/catalog/` | 按章节浏览或搜索角色、怪物、战技、武器、防具、物品与配方。27 张表格支持属性和来源对照 |
 
 ## 运行与验证
 
@@ -14,28 +19,29 @@ pnpm test
 pnpm build
 ```
 
-开发端口5180，页面 `/renrenmmo/`，根地址亦可预览。静态导出目录 `out/`。设置 `NEXT_PUBLIC_PLAY_URL=https://实际游戏地址` 后重新构建启用试玩按钮；未配置、地址无效、不是HTTPS或包含账号密码时显示准备中。
+开发端口为 5180，根地址也可预览游戏介绍。构建会把两页连同搜索和图像导出到 `out/`。试玩地址由 `NEXT_PUBLIC_PLAY_URL` 配置，填写有效的 HTTPS 游戏地址并重新构建后启用。
 
 ## 官网接入
 
 官网源码不在当前工作区，本目录是独立Next.js交付工程，并未修改或部署官网。
 
-1. 将 `app/renrenmmo/page.tsx` 与其依赖的 `app/experience.tsx` 接入官网App Router；复制 `public/assets` 下资源到官网对应位置。
-2. 主题样式已限制到 `.world-page`，通过官网路由布局挂载；独立预览专用的首行body margin规则接入时删除。保留官网原主题状态，专页隐藏主题切换控件。
-3. 把页面metadata并入官网该路由；将sitemap条目合并入官网已有sitemap，不能覆盖官网其他路由。
-4. 官网导航增加“人人大陆”，首页产品能力后放置实景案例卡片，链接 `/renrenmmo`。移动端放入官网导航菜单。
-5. 本项目根页仅用于独立预览，不覆盖官网首页。官网登录与游戏登录保持各自流程。
-6. 核实试玩地址、全部截图、教程流程后按官网既有流程发布。
+1. 将 `app/renrenmmo/`、`app/experience.tsx`、`lib/` 和 `content/PLAYER_CATALOG.md` 一起接入官网 App Router，保留 `public/assets/` 中图片的访问路径。图鉴由构建进程从项目根目录的 `content/` 读取，构建依赖包含 `react-markdown` 和 `remark-gfm`。
+2. 介绍页使用 `app/style.css` 的 `.world-page` 样式，接入时省略独立预览用的全局 body 边距。图鉴路由自行引入 `catalog.css`。
+3. 将两页的 metadata 和 sitemap 条目合并到官网，保留两条独立的规范网址。
+4. 官网导航及首页案例入口链接至 `/renrenmmo/`。玩家可以从介绍页首屏、桌面导航和手机菜单打开图鉴，也可以直接分享图鉴的章节链接。
+5. 本项目根页用于独立预览。正式发布沿用官网已有流程。
 
 ## 内容与素材
 
-基准为游戏v0.7.2。源码：
-- https://github.com/renrencodex/renrenmmo
-- https://gitee.com/renrencodex/renrenmmo
+本次内容对应游戏 **v0.13.0**。首页介绍从村庄到中桥的八章主线、远古巨龙每轮十一战、六件专属传奇和稀有以上武器的附魔。教学内容与两个源码入口保留在 `app/experience.tsx`。[GitHub](https://github.com/renrencodex/renrenmmo) · [Gitee](https://gitee.com/renrencodex/renrenmmo)
 
-配置及教学文案集中于 `app/experience.tsx`。采用游戏已有配色：背景#0c100f、文字#f0e7d2、金色#dfbc78、铜色#7d623e。保留浅层交互与静态渲染，无新增业务API或数据库。
+图鉴随介绍站保存一份游戏主线 `docs/PLAYER_CATALOG.md`。章节目录、表格、搜索结果都来自这份原文。数据依据中的源码链接指向同一游戏提交。浏览页面只需要本站的静态文件。
 
-现有截图来自本工作区此前保存的开发实机记录，含机器人账号，页面已如实标注。没有伪造首领、战斗或教程改动截图。详见 `assets/SOURCES.md`。源码版权和第三方素材条款沿用游戏仓库，见LICENSE、NOTICE、THIRD_PARTY_NOTICES。
+同步新版本时，从同一游戏提交更新以下内容，再运行上面的检查。
+
+- 将游戏的 `docs/PLAYER_CATALOG.md` 复制到 `content/PLAYER_CATALOG.md`，在 `lib/game-release.mjs` 更新游戏版本和提交号。
+- 对照游戏 README 更新首页介绍、图鉴封面数量和版本说明。游戏的 `packages/client/src/assets/monster-portraits/` 提供图鉴使用的 WebP 头像，同步到 `public/assets/catalog/`。新增物种时核对中文名和文件名映射。
+- 更新素材来源和游戏第三方声明。首页村庄、试穿和手机截屏保留为早期实机记录，图鉴头像使用对应版本游戏内的渲染图。见 [素材来源](assets/SOURCES.md) 和 [第三方声明](assets/THIRD_PARTY_NOTICES.md)。
 
 ## 后续验收事项
 
@@ -46,8 +52,8 @@ pnpm build
 - 第一次修改需求已提供，未实际修改游戏仓库；其教学验证与前后效果截图尚待独立副本完成。
 - 尚未提供真实设备性能及Lighthouse指标，不能把构建通过当作移动端性能验收。
 
-正式验收：桌面1440×900、手机390×844及844×390；图解选择、步骤切换、复制、图片弹窗及Esc关闭、来源平台切换、全部链接；版本和素材保持一致。
+浏览器回归脚本 `scripts/review-browser.mjs` 检查桌面 1440×900、手机 390×844 和 844×390，涵盖介绍页交互、图鉴跳转、搜索、头像加载及表格横向阅读。
 
-## 第二轮审查
+## 历史审查记录
 
 审查发现与修复、浏览器回归结果及发布前待办详见 [artifacts/REVIEW.md](artifacts/REVIEW.md)。

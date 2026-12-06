@@ -1,10 +1,12 @@
 # 第三方内容与许可证
 
+以下为游戏 v0.13.0 的第三方声明。文内代码、模型和许可的相对路径均位于游戏仓库。介绍站使用的截图与头像列在[素材来源](SOURCES.md)。[上游声明](https://github.com/renrencodex/renrenmmo/blob/a166dcb37891efc77b8a53dc3685507b0b4ce236/THIRD_PARTY_NOTICES.md)
+
 仓库根目录的 Apache License 2.0 适用于本项目原创代码、原创界面素材和合成声效实现。以下第三方内容继续适用各自的授权。
 
 ## Quaternius 素材
 
-六种人物身体、32 种发型、17 段人物动画、精选自然模型、动物、怪物、蒙皮服装以及全部三维道具和装备模型来自 Quaternius，并依据 CC0 1.0 Universal 提供。自然模型包括树木、岩石、灌木、蘑菇和花草；动物与怪物包括狼、蛮牛、软泥、菇怪、幽魂、恶魔和巨龙；道具和装备包括金币、药水、剑斧锤盾、男女农夫与游侠服装、食物、钥匙、书卷、器皿、旅行用品、战技徽记和冒险者告示牌：
+六种人物身体、32 种发型、30 段人物动画、精选自然模型、动物、怪物、蒙皮服装以及全部三维道具和装备模型来自 Quaternius，并依据 CC0 1.0 Universal 提供。自然模型包括树木、岩石、灌木、蘑菇和花草；动物与怪物包括狼、蛮牛、软泥、菇怪、幽魂、恶魔和巨龙；道具和装备包括金币、药水、剑斧锤盾、手枪、男女农夫与游侠服装、食物、钥匙、书卷、器皿、旅行用品、战技徽记、冒险者告示牌、宝箱、营火和村庄摊位：
 
 - [Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html)
 - [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html)
@@ -12,10 +14,25 @@
 - [Ultimate Animated Animal Pack](https://quaternius.com/packs/ultimateanimatedanimals.html)
 - [Ultimate Monsters](https://quaternius.com/packs/ultimatemonsters.html)
 - [Fantasy Props MegaKit](https://quaternius.com/packs/fantasypropsmegakit.html)
+- [Ultimate Gun Pack](https://quaternius.com/packs/ultimategun.html)
 - [LowPoly Medieval Weapons](https://quaternius.itch.io/lowpoly-medieval-weapons)
 - [Modular Character Outfits - Fantasy](https://quaternius.itch.io/modular-character-outfits-fantasy)
 
+本期新增的 31 个场景模型来自 Fantasy Props MegaKit Pro；随包的 CC0 许可证保存在 `packages/client/public/models/props/LICENSE.txt`，来源、模型清单与源文件摘要见同目录 `manifest.json`。Bestiary 素材未纳入项目。
+
+工坊手枪取自 Ultimate Gun Pack 的 `OBJ/Pistol_2.obj` 与同名 MTL；生成脚本为 `tools/models/build-firearms.mjs`，源模型、材质和随包 CC0 授权摘要保存在 `packages/client/public/models/firearms-manifest.json`。手枪动作来自同一 Universal Animation Library（Pro）随包 CC0 授权；未导入 QAL 素材。
+
 本仓库包含经过压缩、拆分或格式转换的派生文件。CC0 允许复制、修改、分发和商业使用，使用者仍可直接依据 CC0 使用这些第三方素材。
+
+## TextureCan 动物毛皮贴图
+
+狼与蛮牛新增的皮肤图集分别派生自 TextureCan 的 [Mink Fur Coat / Fabrics 0059](https://www.texturecan.com/details/399/) 和 [Fur Texture of Animals / Fabrics 0037](https://www.texturecan.com/details/266/)。使用免费 1K 包中的颜色、灰度高度和粗糙度原图；它们不是 Quaternius 原模型自带贴图，也不是 AI 生成图。
+
+TextureCan 的[许可说明](https://www.texturecan.com/terms/)声明资源采用 CC0 1.0，并允许商用及随项目再分发。原图、下载地址及压缩包摘要见 `tools/models/creature-skins/sources.json`，CC0 正文位于同目录 `LICENSE-CC0.txt`。构建时进行去色校色、绑定姿态投射和 UV 图集烘焙，运行时仍使用 Quaternius 原有模型与动作。
+
+## Kenney 特效贴图
+
+营火、锻造与手枪枪口火光使用 Kenney Particle Pack 1.1 的 `flame_01.png`、`spark_04.png`，授权为 CC0。原始页面为 https://kenney.nl/assets/particle-pack，本次从 https://github.com/Calinou/kenney-particle-pack 镜像获取，并核对随包许可证。来源清单、源文件摘要与许可证位于 `packages/client/public/effects/`；`tools/models/build-effects.mjs` 将原图缩小至 256 像素。
 
 ## 登录背景
 
