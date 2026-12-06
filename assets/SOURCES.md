@@ -9,4 +9,4 @@
 | mobile.webp | /tmp/renren-tooltip-mobile-bag-portrait.png | 手机背包界面 |
 | share.webp | world.webp | 1200×630分享图 |
 
-原始截图已归档至 assets/originals；正式发布前可替换为专用角色的新截图。游戏的原创代码与原创素材许可为Apache-2.0；Quaternius素材及其他第三方素材参见游戏仓库THIRD_PARTY_NOTICES.md。本项目不额外收紧许可。
+原始大图仅本地留档于 assets/originals（已加入 .gitignore，不入库），仓库只保留发布用的 WebP；正式发布前可替换为专用角色的新截图。游戏的原创代码与原创素材许可为Apache-2.0；Quaternius素材及其他第三方素材参见游戏仓库THIRD_PARTY_NOTICES.md。本项目不额外收紧许可。

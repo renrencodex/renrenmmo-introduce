@@ -4,3 +4,8 @@ out/
 *.tsbuildinfo
 .env*
 !.env.example
+
+# 审查截图由 scripts/review-browser.mjs 生成，仅本地留档
+artifacts/*.png
+# 发布素材为 public/assets/*.webp，原始大图不入库
+assets/originals/*.png
