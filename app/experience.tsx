@@ -30,7 +30,7 @@ export default function Experience(){
  const repo=provider==='GitHub'?github:gitee;
  const clone=`git clone ${repo}.git\ncd renrenmmo\npnpm install\ntest -f packages/server/.env || cp packages/server/.env.example packages/server/.env`;
  const gallery=[['world','村庄与共同世界'],['equipment','装备试穿与属性对比'],['mobile','手机浏览器操作']];
- const navigation = <><a href="#world">探索大陆</a><a href={CATALOG_PATH}>玩家图鉴</a><a href="#architecture">架构图解</a><a href="#start">动手开发</a><a href="#source">开源代码</a></>;
+ const navigation = <><a href="#world">探索大陆</a><a href={CATALOG_PATH}>玩家图鉴</a><a href="#contact">联系我们</a><a href="#architecture">架构图解</a><a href="#start">动手开发</a><a href="#source">开源代码</a></>;
  return <div className="world-page"><a className="skip" href="#main">跳到正文</a>
  <header>
    <a className="brand" href="https://renrencodex.com">◈ <span>人人Codex</span><small>开源世界</small></a>
@@ -44,7 +44,7 @@ export default function Experience(){
      <p>狼群逼近村庄，中桥下的古老裂隙正在苏醒。<br/>从两岸的村庄启程，追查异变，直面曾守护河谷的远古巨龙。</p>
      <div className="actions"><a className="button primary" href={CATALOG_PATH}>打开玩家图鉴</a><a className="button" href="#start">在人人Codex开始开发</a>{playUrl && <External className="button" href={playUrl}>试玩人人大陆</External>}</div>
      <a className="text-link" href="#source">获取完整开源代码</a>
-     <div className="hero-meta"><span>{GAME_VERSION} · 怪物等级外观与巨龙传奇装备</span><span>电脑与手机浏览器{!playUrl && ' · 试玩入口准备中'}</span></div>
+     <div className="hero-meta"><span>{GAME_VERSION} · 北桥物资争夺、仓库与移动战斗</span><span>电脑与手机浏览器{!playUrl && ' · 试玩入口准备中'}</span></div>
    </div><div className="image-note">早期开发实机截图 · 含测试角色</div>
  </section>
  <section id="world" className="section">
@@ -52,11 +52,16 @@ export default function Experience(){
      <p>石溪守望想重新封闭遗迹，晨潮同盟想研究正在失效的封印。玩家从石溪村或晨渡村出发，在八章主线里追查同一场灾变。第一章读巡逻记录，第二章到河边查水样，两岸各有自己的见证。</p>
    </div>
    <div className="features">
-     <article><span aria-hidden="true">⚔</span><h3>从村外灰狼到两岸精锐</h3><p>从 1 级成长到 30 级，沿途解锁 7 项战技。标准地图上生活着 200 只普通怪物，其中 20 只是两岸的高阶精锐。</p><a href={CATALOG_PATH+'#怪物与首领'}>查怪物等级与出没地</a></article>
+     <article><span aria-hidden="true">⚔</span><h3>从村外灰狼到两岸精锐</h3><p>从 1 级成长到 30 级，沿途解锁 7 项战技。地图上有 200 只普通怪物，其中 20 只是高阶精锐。电脑可用 WASD、Q/E 走位，右键选敌追击、左键挥击或射击。</p><a href={CATALOG_PATH+'#怪物与首领'}>查怪物等级与出没地</a></article>
      <article><span aria-hidden="true">◈</span><h3>选一身适合自己的装备</h3><p>两个阵营都能从 6 种身体与 8 种肤色起步。40 格行囊、7 个穿戴部位，剑、斧、锤和手枪各有节奏，药水可以拖进动作栏。</p><a href={CATALOG_PATH+'#主手武器'}>比较武器属性</a></article>
-     <article><span aria-hidden="true">✧</span><h3>在野外遇见其他玩家</h3><p>在世界频道约战巨龙，用附近聊天招呼身边的玩家，也可以跨阵营私聊。两个村庄都是安全区，走出村庄便可能与敌方阵营交手。</p><a href={CATALOG_PATH+'#人物与阵营'}>了解两大阵营</a></article>
+     <article><span aria-hidden="true">✧</span><h3>在野外遇见其他玩家</h3><p>在世界频道约战巨龙，用附近聊天招呼身边的玩家，也可以跨阵营私聊。系统公告有专用频道。两个村庄是安全区，走出村庄便可能与敌方阵营交手。</p><a href={CATALOG_PATH+'#人物与阵营'}>了解两大阵营</a></article>
    </div>
-   <p className="rule">野外 PvP 死亡会掉落金币、背包与穿戴装备。击杀者有 30 秒优先拾取时间。被怪物击败会保留物品。</p>
+   <p className="rule">野外 PvP 战败时保留穿戴装备、背包装备和仓库财物，只会掉落少量随身金币及至多一种普通补给。击杀者有 30 秒优先拾取时间；被怪物击败会保留物品。</p>
+   <article className="bridge-feature">
+     <div><p className="eyebrow">15 级起 · 北桥物资争夺</p><h3>取回物资，也要守住回村的路。</h3></div>
+     <p>击败北桥遗迹守卫后，双方可从物资箱取货或在路上争夺。首次取货或跨阵营夺取时全地图广播；护送回本村导师处可获得金币和功勋。商人还提供 40 格个人仓库，可把装备和补给提前存好。</p>
+     <a href={CATALOG_PATH+'#北桥物资争夺'}>查看护送规则与仓库 →</a>
+   </article>
    <article className="dragon-release">
      <img src="/assets/catalog/ancientDragon-30.webp" alt="中桥巨龙 30 级的金鳞头像" width="256" height="256" loading="lazy"/>
      <div><p className="eyebrow">{GAME_VERSION} · 中桥巨龙</p><h3>第十一战，金鳞现身。</h3>
@@ -67,6 +72,14 @@ export default function Experience(){
    </article>
    <div className="gallery">{gallery.map(([file,title])=><button key={file} onClick={()=>{setPicture([file,title]);dialog.current?.showModal()}}><img src={`/assets/${file}.webp`} alt={title} loading="lazy" width="1440" height="900"/><span>{title}<small>查看实机画面</small></span></button>)}</div>
    <p className="caption">早期开发实机记录，保留当时的村庄、装备和手机界面。</p>
+ </section>
+ <section id="contact" className="section contact-section">
+   <div className="section-heading"><p className="eyebrow">一起交流</p><h2>联系我们</h2><p>欢迎交流玩法、源码学习和二次开发。扫描二维码添加作者微信，或加入人人Codex 微信交流群。</p></div>
+   <div className="contact-cards">
+     <figure><a href="/assets/contact/author-wechat.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看作者个人微信二维码原图"><img src="/assets/contact/author-wechat.jpg" alt="作者个人微信二维码" loading="lazy"/></a><figcaption>作者个人微信</figcaption></figure>
+     <figure><a href="/assets/contact/wechat-group.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看微信交流群二维码原图"><img src="/assets/contact/wechat-group.jpg" alt="人人Codex 微信交流群二维码" loading="lazy"/></a><figcaption>微信交流群</figcaption></figure>
+   </div>
+   <p className="contact-note">如果微信群二维码过期，请先添加作者个人微信，再联系作者加入交流群。</p>
  </section>
  <section id="architecture" className="section technical"><div className="section-heading"><p className="eyebrow">拆解一个联网世界</p><h2>画面在浏览器里，规则由服务器说了算。</h2><p>所有代码使用TypeScript。点击模块，了解它的职责与源码入口。</p></div><div className="architecture"><div className="nodes">{nodes.map((n,i)=><button key={n[0]} aria-pressed={node===i} onClick={()=>setNode(i)}><small>{i===0?'浏览器':i===1?'两端共享代码':i===4?'外部服务':'单个Node.js进程内部'}</small><strong>{n[0]}</strong><span>{n[1]}</span></button>)}</div><article className="node-detail" aria-live="polite"><p className="eyebrow">模块导读</p><h3>{nodes[node][0]}</h3><p>{nodes[node][2]}</p><External href={`${github}/${nodes[node][3].endsWith('.ts')?'blob':'tree'}/main/${nodes[node][3]}`}>阅读对应源码</External></article></div><div className="connections"><p><b>浏览器 ⇄ 服务器</b> HTTP注册登录 · WebSocket操作意图与状态</p><p><b>主线程 ⇄ 计算线程</b> 计算任务与结果 · 主线程校验后应用</p><p><b>服务器 ⇄ 存储</b> PostgreSQL存档 · Redis会话</p></div><div className="flow"><h3>一次点击，如何成为所有人看到的移动？</h3><p>原理示意：本地预测与服务端处理并行进行，并不等待服务器返回才移动。</p><div className="step-buttons">{flow.map((f,i)=><button key={f} aria-pressed={step===i} onClick={()=>setStep(i)}>步骤 {i+1}</button>)}</div><p className="flow-result" aria-live="polite">{flow[step]}</p></div><div className="reading"><details><summary>为什么只同步附近的实体？</summary><p>AOI按空间范围筛选实体，减少带宽和渲染负担。每个观察者最多同步96名其他玩家，怪物与掉落另外处理。这个上限不是在线容量承诺。</p></details><details><summary>装备和任务如何保存？</summary><p>游戏循环不等待数据库I/O。位置和血量分批写入，装备、拾取等变更通过现有事务机制保存。改表结构时新增编号更大的迁移文件，不修改已执行的迁移。</p></details><details><summary>模型、动画与声音来自哪里？</summary><p>人物、怪物与装备使用Quaternius素材，构建脚本负责转换、压缩和动作整理；声效由Web Audio合成。复用素材时阅读仓库第三方声明。</p></details></div></section>
  <section id="start" className="section"><div className="section-heading"><p className="eyebrow">开发者的第一段冒险</p><h2>把人人大陆，运行在你的电脑里。</h2><p>这里的“电脑”是人人Codex上的独立Linux环境。使用自己的项目副本，跟着步骤完成第一次预览。</p></div><ol className="tutorial"><li><h3>准备工作台</h3><p>登录人人Codex，创建或选择Linux电脑。先在终端检查 Node.js ≥22 和 pnpm 10，缺失时完成安装后再执行下一步。从CLI Store安装所需AI工具，并完成工具自己的登录配置。</p><External href="https://renrencodex.com/machines">进入人人Codex</External> · <External href="https://docs.renrencodex.com/getting-started/">平台快速开始</External></li><li><h3>导入开源项目</h3><p>选择“从Git创建”，粘贴下方仓库地址。也可以在空项目终端执行以下命令；已从Git导入时，在项目终端执行后两行，不要重复克隆。环境配置只在文件不存在时复制，已有配置会保留。</p><div className="switch" aria-label="选择源码平台">{['GitHub','Gitee'].map(p=><button key={p} aria-pressed={provider===p} onClick={()=>setProvider(p)}>{p}</button>)}</div><p>“从Git创建”的仓库地址：<code>{repo}.git</code></p><div className="code"><Copy value={clone}/><pre>{clone}</pre></div></li><li><h3>准备依赖与独立存档</h3><p>检查Node.js ≥22、pnpm 10、PostgreSQL和Redis ≥7。创建教学专用数据库或schema，Redis使用独立库；在服务器.env中填写 DATABASE_URL 与 REDIS_URL。不要提交.env。</p><p>按仓库快速开始配置账号与连接；服务器启动时自动执行数据库迁移。</p><External href={`${github}#快速开始`}>查看数据库配置与环境要求</External></li><li><h3>启动并打开预览</h3><div className="code"><Copy value="pnpm dev"/><pre>pnpm dev</pre></div><p>服务器默认8080，客户端默认5173，被占用时客户端会换端口。按终端实际输出，在“电脑详情 → 端口”刷新并放开客户端HTTP端口，再从“浏览器”标签打开预览。客户端代理API与WebSocket。</p><External href="https://docs.renrencodex.com/workspace/port-preview">端口预览与故障排查</External></li></ol>

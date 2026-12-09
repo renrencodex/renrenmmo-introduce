@@ -1,12 +1,12 @@
 # 第三方内容与许可证
 
-以下为游戏 v0.13.0 的第三方声明。文内代码、模型和许可的相对路径均位于游戏仓库。介绍站使用的截图与头像列在[素材来源](SOURCES.md)。[上游声明](https://github.com/renrencodex/renrenmmo/blob/a166dcb37891efc77b8a53dc3685507b0b4ce236/THIRD_PARTY_NOTICES.md)
+以下内容同步自游戏提交 [`0f03e40`](https://github.com/renrencodex/renrenmmo/blob/0f03e4027cf7209b1a3fca2db537f97ff4fc118c/THIRD_PARTY_NOTICES.md)。文内相对路径均位于游戏仓库。介绍站的图片来源见[素材来源](SOURCES.md)。
 
 仓库根目录的 Apache License 2.0 适用于本项目原创代码、原创界面素材和合成声效实现。以下第三方内容继续适用各自的授权。
 
 ## Quaternius 素材
 
-六种人物身体、32 种发型、30 段人物动画、精选自然模型、动物、怪物、蒙皮服装以及全部三维道具和装备模型来自 Quaternius，并依据 CC0 1.0 Universal 提供。自然模型包括树木、岩石、灌木、蘑菇和花草；动物与怪物包括狼、蛮牛、软泥、菇怪、幽魂、恶魔和巨龙；道具和装备包括金币、药水、剑斧锤盾、手枪、男女农夫与游侠服装、食物、钥匙、书卷、器皿、旅行用品、战技徽记、冒险者告示牌、宝箱、营火和村庄摊位：
+六种人物身体、32 种发型、38 段人物动画、精选自然模型、动物、怪物、蒙皮服装以及全部三维道具和装备模型来自 Quaternius，并依据 CC0 1.0 Universal 提供。自然模型包括树木、岩石、灌木、蘑菇和花草；动物与怪物包括狼、蛮牛、软泥、菇怪、幽魂、恶魔和巨龙；道具和装备包括金币、药水、剑斧锤盾、手枪、男女农夫与游侠服装、食物、钥匙、书卷、器皿、旅行用品、战技徽记、冒险者告示牌、宝箱、营火和村庄摊位：
 
 - [Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html)
 - [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html)

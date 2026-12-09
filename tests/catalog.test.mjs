@@ -12,8 +12,12 @@ test('网页保留原稿的章节、所有表格行和数值说明', () => {
   assert.deepEqual(sections.map(section => section.title), ['快速对比', ...titles]);
   const content = sections.map(section => section.markdown).join('\n');
   assert.deepEqual(content.match(/^\|.*$/gm), markdown.match(/^\|.*$/gm));
-  assert.equal(content.match(/^\| ---/gm).length, 27);
+  assert.equal(content.match(/^\| ---/gm).length, 29);
   assert.ok(content.includes('34 条常规配方和 16 条替代配方'));
+  assert.ok(sections.some(section => section.title === '北桥物资争夺'));
+  const skills = sections.find(section => section.title === '玩家战技').markdown.match(/^\| (?!战技 |---)[^|]+\|/gm);
+  assert.equal(skills.length, 7);
+  assert.ok(!content.includes('战地急救'));
   assert.throws(() => catalogSections(markdown.replace(GAME_VERSION, 'v0.0.0')), /版本/);
 });
 
@@ -23,7 +27,7 @@ test('页内目录保留锚点，源码、故事与素材链接锁定到同一�
     const url = catalogHref(href);
     if (href.startsWith('#')) {
       assert.equal(url, href);
-      assert.ok(sections.some(section => section.title === href.slice(1)));
+      assert.ok(sections.some(section => section.title === href.slice(1) || section.markdown.includes('### ' + href.slice(1))));
     } else {
       assert.equal(decodeURI(url), 'https://github.com/renrencodex/renrenmmo/blob/' + GAME_REVISION + '/' + href.slice(3));
     }

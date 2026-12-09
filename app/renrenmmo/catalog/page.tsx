@@ -9,7 +9,7 @@ import CatalogTools from './catalog-tools';
 import './catalog.css';
 
 const title = '玩家图鉴｜人人大陆｜人人Codex';
-const description = `《人人大陆》${GAME_VERSION}玩家图鉴。比较人物成长、战技、装备属性、首领掉落和铁匠配方。`;
+const description = `《人人大陆》${GAME_VERSION}玩家图鉴。比较北桥物资争夺、人物成长、战技、装备属性、首领掉落和铁匠配方。`;
 export const metadata: Metadata = {
   title, description, alternates: { canonical: CATALOG_PATH },
   openGraph: { title, description, url: CATALOG_PATH, images: ['/assets/share.webp'] },
@@ -76,7 +76,7 @@ export default function CatalogPage() {
       <div className="catalog-cover"><div className="catalog-wrap cover-grid">
         <div className="cover-copy"><p className="cover-edition">裂隙余烬 <span/> {GAME_VERSION}</p>
           <h1>玩家图鉴</h1>
-          <p>出村前选好武器，挑战中桥前记住龙息的范围。这里可以逐项比较属性、掉落与打造材料。</p>
+          <p>从北桥护送到中桥巨龙，逐项比较战技、装备属性、掉落与打造材料。</p>
           <dl className="cover-stats">
             <div><dt>物品</dt><dd>114 <small>种</small></dd></div>
             <div><dt>玩家战技</dt><dd>7 <small>项</small></dd></div>
@@ -100,7 +100,7 @@ export default function CatalogPage() {
       </div>
     </main>
     <footer className="catalog-footer"><div className="catalog-wrap">
-      <a href={INTRO_PATH}>← 返回人人大陆介绍</a><a href={CATALOG_SOURCE}>{GAME_VERSION} 图鉴原文</a><a href="#图鉴首页">返回顶部 ↑</a>
+      <a href={INTRO_PATH}>← 返回人人大陆介绍</a><a href={CATALOG_SOURCE}>查看游戏仓库图鉴</a><a href="#图鉴首页">返回顶部 ↑</a>
     </div></footer>
   </div>;
 }

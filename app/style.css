@@ -20,3 +20,32 @@ body{margin:0}
   .world-page .dragon-release { display: block; }
   .world-page .dragon-release img { float: right; width: 82px; margin: 0 0 6px 10px; }
 }
+
+.world-page .bridge-feature {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 1.45fr);
+  align-items: center;
+  gap: 12px 36px;
+  margin: 34px 0;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid #8c7046;
+  background: linear-gradient(120deg, #2e392d, #17231d 72%);
+}
+.world-page .bridge-feature .eyebrow { margin-bottom: 8px; }
+.world-page .bridge-feature h3 { margin: 0; color: #f3dfad; }
+.world-page .bridge-feature p { margin: 0; }
+.world-page .bridge-feature a { grid-column: 2; justify-self: start; }
+
+.world-page .contact-section { max-width: 1000px; border-top: 1px solid #7d623e70; }
+.world-page .contact-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.world-page .contact-cards figure { margin: 0; padding: 22px; border: 1px solid var(--line); background: #17201b; text-align: center; }
+.world-page .contact-cards a { display: block; width: min(100%, 340px); margin: auto; }
+.world-page .contact-cards img { display: block; width: 100%; height: auto; background: white; }
+.world-page .contact-cards figcaption { margin-top: 14px; color: #f3dfad; font-size: 1.1rem; }
+.world-page .contact-note { margin-top: 22px; padding: 12px 18px; border-left: 2px solid var(--gold); background: #18221b; }
+@media (max-width: 600px) {
+  .world-page .bridge-feature { display: block; }
+  .world-page .bridge-feature p { margin: 14px 0; }
+  .world-page .contact-cards { grid-template-columns: 1fr; }
+  .world-page .contact-cards figure { padding: 16px; }
+}

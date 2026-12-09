@@ -3,7 +3,7 @@ import { GAME_VERSION, INTRO_PATH } from '../lib/game-release.mjs';
 import './style.css';
 
 const title = '人人大陆｜奇幻冒险3D网页MMO｜人人Codex';
-const description = `探索《裂隙余烬》的两大阵营与中桥巨龙，查阅${GAME_VERSION}玩家图鉴，在人人Codex学习架构、修改玩法和开发页游。`;
+const description = `探索《裂隙余烬》的两大阵营、北桥物资争夺与中桥巨龙，查阅${GAME_VERSION}玩家图鉴，在人人Codex学习架构、修改玩法和开发页游。`;
 export const metadata: Metadata = {
   metadataBase: new URL('https://renrencodex.com'),
   title, description,

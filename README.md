@@ -4,8 +4,8 @@
 
 | 页面 | 路由 | 内容 |
 | --- | --- | --- |
-| 游戏介绍 | `/renrenmmo/` | 《裂隙余烬》、1–30 级成长、中桥巨龙与传奇附魔、实机记录、架构和开源开发教程 |
-| 玩家图鉴 | `/renrenmmo/catalog/` | 按章节浏览或搜索角色、怪物、战技、武器、防具、物品与配方。27 张表格支持属性和来源对照 |
+| 游戏介绍 | `/renrenmmo/` | 《裂隙余烬》、北桥物资争夺、个人仓库、温和 PvP、中桥巨龙、联系方式、架构和开源开发教程 |
+| 玩家图鉴 | `/renrenmmo/catalog/` | 按章节浏览或搜索角色、怪物、战技、武器、防具、物品与配方。29 张表格支持属性和来源对照 |
 
 ## 运行与验证
 
@@ -33,15 +33,15 @@ pnpm build
 
 ## 内容与素材
 
-本次内容对应游戏 **v0.13.0**。首页介绍从村庄到中桥的八章主线、远古巨龙每轮十一战、六件专属传奇和稀有以上武器的附魔。教学内容与两个源码入口保留在 `app/experience.tsx`。[GitHub](https://github.com/renrencodex/renrenmmo) · [Gitee](https://gitee.com/renrencodex/renrenmmo)
+本次内容对应游戏 **v0.15.13**、提交 `0f03e40`。首页介绍八章主线、北桥物资争夺与个人仓库、温和 PvP 掉落、移动战斗、远古巨龙的十一战及传奇附魔。教学内容与两个源码入口保留在 `app/experience.tsx`。[GitHub](https://github.com/renrencodex/renrenmmo) · [Gitee](https://gitee.com/renrencodex/renrenmmo)
 
-图鉴随介绍站保存一份游戏主线 `docs/PLAYER_CATALOG.md`。章节目录、表格、搜索结果都来自这份原文。数据依据中的源码链接指向同一游戏提交。浏览页面只需要本站的静态文件。
+图鉴基于游戏提交 `0f03e40` 的 `docs/PLAYER_CATALOG.md`。游戏文档首页仍标为 v0.15.0、8 项战技；本站按同一提交的 `GAME_VERSION` 和 `SKILL_IDS` 修正为 v0.15.13、7 项，其他图鉴内容从游戏文档同步。章节目录、表格和搜索结果都来自本站保存的 Markdown，源码链接指向同一游戏提交。浏览页面只需要本站的静态文件。
 
 同步新版本时，从同一游戏提交更新以下内容，再运行上面的检查。
 
-- 将游戏的 `docs/PLAYER_CATALOG.md` 复制到 `content/PLAYER_CATALOG.md`，在 `lib/game-release.mjs` 更新游戏版本和提交号。
+- 将游戏的 `docs/PLAYER_CATALOG.md` 复制到 `content/PLAYER_CATALOG.md`，按同一提交的源码核对版本与战技数量，在 `lib/game-release.mjs` 更新游戏版本和提交号。
 - 对照游戏 README 更新首页介绍、图鉴封面数量和版本说明。游戏的 `packages/client/src/assets/monster-portraits/` 提供图鉴使用的 WebP 头像，同步到 `public/assets/catalog/`。新增物种时核对中文名和文件名映射。
-- 更新素材来源和游戏第三方声明。首页村庄、试穿和手机截屏保留为早期实机记录，图鉴头像使用对应版本游戏内的渲染图。见 [素材来源](assets/SOURCES.md) 和 [第三方声明](assets/THIRD_PARTY_NOTICES.md)。
+- 更新素材来源、游戏第三方声明和 README 联系二维码。首页村庄、试穿和手机截屏保留为早期实机记录，图鉴头像使用对应版本游戏内的渲染图。见 [素材来源](assets/SOURCES.md) 和 [第三方声明](assets/THIRD_PARTY_NOTICES.md)。
 
 ## 后续验收事项
 

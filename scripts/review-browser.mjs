@@ -16,7 +16,7 @@ async function checkCatalog(page, mobile, name) {
   await page.getByRole('heading', {name:'玩家图鉴', level:1}).waitFor();
   assert.match(await page.title(), /玩家图鉴/);
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://renrencodex.com' + CATALOG_PATH);
-  assert.equal(await page.locator('[data-guide] table').count(), 27);
+  assert.equal(await page.locator('[data-guide] table').count(), 29);
   assert.equal(await page.locator('[data-guide] .monster-variants img').count(), 41);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   assert.ok(await page.evaluate(() => {
@@ -42,8 +42,8 @@ async function checkCatalog(page, mobile, name) {
   assert.match(await page.getByRole('status').innerText(), /没有匹配/);
   await search.press('Escape');
   assert.equal(await page.locator('.search-results').isVisible(), false);
-  await search.fill('战地急救'); await search.press('Enter');
-  assert.match(await page.locator(':target').innerText(), /战地急救.*30%/s);
+  await search.fill('破甲打击'); await search.press('Enter');
+  assert.match(await page.locator(':target').innerText(), /破甲打击.*35%/s);
   await page.getByRole('button', {name:'清除搜索'}).click();
   assert.equal(await search.inputValue(), '');
   assert.equal(await page.locator('.search-results').isVisible(), false);
@@ -68,6 +68,8 @@ async function checkCatalog(page, mobile, name) {
   await page.getByRole('link', {name:'返回人人大陆介绍'}).click();
   await page.waitForURL(new URL(INTRO_PATH, baseUrl).href);
   assert.ok((await page.locator('.hero-meta').innerText()).includes(GAME_VERSION));
+  assert.match(await page.locator('.rule').innerText(), /保留穿戴装备/);
+  for (const image of await page.locator('.contact-cards img').all()) await image.evaluate(el => el.decode());
 }
 
 try {
