@@ -4,8 +4,8 @@
 
 | 页面 | 路由 | 内容 |
 | --- | --- | --- |
-| 游戏介绍 | `/renrenmmo/` | 《裂隙余烬》、北桥物资争夺、个人仓库、温和 PvP、中桥巨龙、联系方式、架构和开源开发教程 |
-| 玩家图鉴 | `/renrenmmo/catalog/` | 按章节浏览或搜索角色、怪物、战技、武器、防具、物品与配方。29 张表格支持属性和来源对照 |
+| 游戏介绍 | `/renrenmmo/` | 《裂隙余烬》、战士与法师、四人组队、悬赏与套装、聊天、仓库、公共首领、联系方式和开发教程 |
+| 玩家图鉴 | `/renrenmmo/catalog/` | 按章节浏览或搜索角色、怪物、战技、武器、防具、物品与配方。37 张表格支持属性和来源对照 |
 
 ## 运行与验证
 
@@ -33,13 +33,15 @@ pnpm build
 
 ## 内容与素材
 
-本次内容对应游戏 **v0.15.13**、提交 `0f03e40`。首页介绍八章主线、北桥物资争夺与个人仓库、温和 PvP 掉落、移动战斗、远古巨龙的十一战及传奇附魔。教学内容与两个源码入口保留在 `app/experience.tsx`。[GitHub](https://github.com/renrencodex/renrenmmo) · [Gitee](https://gitee.com/renrencodex/renrenmmo)
+本次内容对应已上线的游戏 **v0.21.0**、提交 `3647da6d5f8168dac8b62bef7fcfe5641702ee61`。首页同步法师、四人组队与招募、每日和每周悬赏、七套防具、装备词条与洗练、队伍和同盟频道，以及 60–120 格个人仓库。中桥巨龙说明已改为每四小时固定钟点刷新、世界难度定级与公共贡献奖励。教学内容与两个源码入口保留在 `app/experience.tsx`。[GitHub](https://github.com/renrencodex/renrenmmo) · [Gitee](https://gitee.com/renrencodex/renrenmmo)
 
-图鉴基于游戏提交 `0f03e40` 的 `docs/PLAYER_CATALOG.md`。游戏文档首页仍标为 v0.15.0、8 项战技；本站按同一提交的 `GAME_VERSION` 和 `SKILL_IDS` 修正为 v0.15.13、7 项，其他图鉴内容从游戏文档同步。章节目录、表格和搜索结果都来自本站保存的 Markdown，源码链接指向同一游戏提交。浏览页面只需要本站的静态文件。
+图鉴同步同一提交的 `docs/PLAYER_CATALOG.md`，收录 152 种物品、7 项战士战技、4 项法师法术、7 套防具和 37 张对照表。按同一提交的源码补齐游戏原稿漏列的 25 条阶级套装配方，合计 64 条常规配方和 21 条替代配方，共 **85 条**；同时将人形 NPC 服务分类改为商人、仓库管理员、导师三类，并补全套装触发说明。页面版本、统计与来源提交集中在 `lib/game-release.mjs`。
+
+章节目录、表格和搜索结果都来自本站保存的 Markdown，包含法师、法力药水、装备词条与套装升级。文档中的同目录链接（例如仓库规则）和上级路径链接统一指向该游戏提交；页内章节链接保留。浏览页面只需要本站的静态文件。首页近期更新概括 v0.19–v0.21，独立小队试炼场未计入已上线玩法。
 
 同步新版本时，从同一游戏提交更新以下内容，再运行上面的检查。
 
-- 将游戏的 `docs/PLAYER_CATALOG.md` 复制到 `content/PLAYER_CATALOG.md`，按同一提交的源码核对版本与战技数量，在 `lib/game-release.mjs` 更新游戏版本和提交号。
+- 将游戏的 `docs/PLAYER_CATALOG.md` 复制到 `content/PLAYER_CATALOG.md`，按同一提交的源码核对职业、战技、物品与配方，补齐原稿遗漏的阶级套装配方，在 `lib/game-release.mjs` 更新游戏版本、提交号和统计。
 - 对照游戏 README 更新首页介绍、图鉴封面数量和版本说明。游戏的 `packages/client/src/assets/monster-portraits/` 提供图鉴使用的 WebP 头像，同步到 `public/assets/catalog/`。新增物种时核对中文名和文件名映射。
 - 更新素材来源、游戏第三方声明和 README 联系二维码。首页村庄、试穿和手机截屏保留为早期实机记录，图鉴头像使用对应版本游戏内的渲染图。见 [素材来源](assets/SOURCES.md) 和 [第三方声明](assets/THIRD_PARTY_NOTICES.md)。
 
@@ -52,8 +54,8 @@ pnpm build
 - 第一次修改需求已提供，未实际修改游戏仓库；其教学验证与前后效果截图尚待独立副本完成。
 - 尚未提供真实设备性能及Lighthouse指标，不能把构建通过当作移动端性能验收。
 
-浏览器回归脚本 `scripts/review-browser.mjs` 检查桌面 1440×900、手机 390×844 和 844×390，涵盖介绍页交互、图鉴跳转、搜索、头像加载及表格横向阅读。
+浏览器回归脚本 `scripts/review-browser.mjs` 检查桌面 1440×900、手机 390×844 和 844×390，涵盖介绍页交互、图鉴跳转、法师与套装搜索、仓库文档链接、头像加载及表格横向阅读。
 
-## 历史审查记录
+## 审查记录
 
 审查发现与修复、浏览器回归结果及发布前待办详见 [artifacts/REVIEW.md](artifacts/REVIEW.md)。

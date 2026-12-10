@@ -49,3 +49,15 @@ body{margin:0}
   .world-page .contact-cards { grid-template-columns: 1fr; }
   .world-page .contact-cards figure { padding: 16px; }
 }
+
+/* 当前版本的协作说明与更新内容沿用大陆主题。 */
+.world-page .world-notes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin:30px 0; }
+.world-page .world-notes article { padding:24px; border:1px solid #7d623e80; background:#162019; }
+.world-page .world-notes h3 { margin-top:0; }
+.world-page .release-notes { margin-top:40px; padding-top:28px; border-top:1px solid var(--line); }
+.world-page .release-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.world-page .release-grid article { padding:22px; border:1px solid #7d623e80; background:linear-gradient(145deg,#232d22,#121b16); }
+.world-page .release-grid article > p:first-child { color:var(--gold); margin-top:0; }
+.world-page .release-grid h3 { margin:12px 0; font-size:1.25rem; }
+.world-page .release-grid article > p:last-child { margin-bottom:0; }
+@media (max-width:700px) { .world-page .world-notes,.world-page .release-grid { grid-template-columns:1fr; } }

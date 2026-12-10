@@ -16,7 +16,8 @@ async function checkCatalog(page, mobile, name) {
   await page.getByRole('heading', {name:'玩家图鉴', level:1}).waitFor();
   assert.match(await page.title(), /玩家图鉴/);
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://renrencodex.com' + CATALOG_PATH);
-  assert.equal(await page.locator('[data-guide] table').count(), 29);
+  assert.equal(await page.locator('[data-guide] table').count(), 37);
+  assert.match(await page.locator('.cover-stats').innerText(), /152[\s\S]*7[\s\S]*85/);
   assert.equal(await page.locator('[data-guide] .monster-variants img').count(), 41);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   assert.ok(await page.evaluate(() => {
@@ -42,6 +43,14 @@ async function checkCatalog(page, mobile, name) {
   assert.match(await page.getByRole('status').innerText(), /没有匹配/);
   await search.press('Escape');
   assert.equal(await page.locator('.search-results').isVisible(), false);
+
+  await search.fill('奥术爆破'); await search.press('Enter');
+  assert.match(await page.locator(':target').innerText(), /奥术爆破.*15 级/s);
+  await search.fill('守誓者');
+  assert.match(await page.locator('.search-results').innerText(), /守誓者/);
+  await page.getByRole('button', {name:'清除搜索'}).click();
+  const warehouseLink = page.locator('[data-guide] a').filter({hasText:'个人仓库'}).first();
+  assert.equal(await warehouseLink.getAttribute('href'), `https://github.com/renrencodex/renrenmmo/blob/${GAME_REVISION}/docs/WAREHOUSE.md`);
   await search.fill('破甲打击'); await search.press('Enter');
   assert.match(await page.locator(':target').innerText(), /破甲打击.*35%/s);
   await page.getByRole('button', {name:'清除搜索'}).click();

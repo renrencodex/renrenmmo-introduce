@@ -14,9 +14,9 @@
 
 ## 图鉴插图
 
-浏览器标签与图鉴页眉使用游戏的[原版徽章](https://github.com/renrencodex/renrenmmo/blob/0f03e4027cf7209b1a3fca2db537f97ff4fc118c/packages/client/public/ui/favicon.svg)。
+浏览器标签与图鉴页眉使用游戏的[原版徽章](https://github.com/renrencodex/renrenmmo/blob/3647da6d5f8168dac8b62bef7fcfe5641702ee61/packages/client/public/ui/favicon.svg)。
 
-`public/assets/catalog/` 的 41 张 WebP 与游戏提交 `0f03e40` 的目标头像逐一校验，文件内容一致。同种普通怪的每一级、两岸精锐和中桥巨龙的每一级都展示游戏实际使用的目标头像。封面的三张巨龙头像取自 20、25 和 30 级。原模型与贴图来源载于游戏的第三方声明，头像与模型的对应关系可查渲染清单。[游戏头像与清单](https://github.com/renrencodex/renrenmmo/tree/0f03e4027cf7209b1a3fca2db537f97ff4fc118c/packages/client/src/assets/monster-portraits) · [第三方声明](THIRD_PARTY_NOTICES.md)
+`public/assets/catalog/` 的 41 张 WebP 与游戏提交 `3647da6` 的目标头像逐一校验，文件内容一致。同种普通怪的每一级、两岸精锐和中桥巨龙的每一级都展示游戏实际使用的目标头像。封面的三张巨龙头像取自 20、25 和 30 级。原模型与贴图来源载于游戏的第三方声明，头像与模型的对应关系可查渲染清单。[游戏头像与清单](https://github.com/renrencodex/renrenmmo/tree/3647da6d5f8168dac8b62bef7fcfe5641702ee61/packages/client/src/assets/monster-portraits) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 ## 联系方式图片
 

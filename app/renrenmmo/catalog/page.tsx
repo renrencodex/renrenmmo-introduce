@@ -4,12 +4,12 @@ import { join } from 'node:path';
 import Markdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { catalogHref, catalogSections, monsterPortraits } from '../../../lib/catalog.mjs';
-import { CATALOG_PATH, CATALOG_SOURCE, GAME_VERSION, INTRO_PATH } from '../../../lib/game-release.mjs';
+import { CATALOG_PATH, CATALOG_SOURCE, GAME_FACTS, GAME_VERSION, INTRO_PATH } from '../../../lib/game-release.mjs';
 import CatalogTools from './catalog-tools';
 import './catalog.css';
 
 const title = '玩家图鉴｜人人大陆｜人人Codex';
-const description = `《人人大陆》${GAME_VERSION}玩家图鉴。比较北桥物资争夺、人物成长、战技、装备属性、首领掉落和铁匠配方。`;
+const description = `《人人大陆》${GAME_VERSION}玩家图鉴。比较战士与法师、法术、七套防具、随机词条、仓库扩容、公共首领掉落和铁匠配方。`;
 export const metadata: Metadata = {
   title, description, alternates: { canonical: CATALOG_PATH },
   openGraph: { title, description, url: CATALOG_PATH, images: ['/assets/share.webp'] },
@@ -76,11 +76,11 @@ export default function CatalogPage() {
       <div className="catalog-cover"><div className="catalog-wrap cover-grid">
         <div className="cover-copy"><p className="cover-edition">裂隙余烬 <span/> {GAME_VERSION}</p>
           <h1>玩家图鉴</h1>
-          <p>从北桥护送到中桥巨龙，逐项比较战技、装备属性、掉落与打造材料。</p>
+          <p>从战士与法师到七套防具，逐项比较战技、法术、随机词条、首领掉落与打造材料。</p>
           <dl className="cover-stats">
-            <div><dt>物品</dt><dd>114 <small>种</small></dd></div>
-            <div><dt>玩家战技</dt><dd>7 <small>项</small></dd></div>
-            <div><dt>铁匠配方</dt><dd>50 <small>条</small></dd></div>
+            <div><dt>物品</dt><dd>{GAME_FACTS.items} <small>种</small></dd></div>
+            <div><dt>防具套装</dt><dd>{GAME_FACTS.equipmentSets} <small>套</small></dd></div>
+            <div><dt>铁匠配方</dt><dd>{GAME_FACTS.recipes} <small>条</small></dd></div>
           </dl>
         </div>
         <figure className="dragon-plate">

@@ -1,6 +1,6 @@
 # 第三方内容与许可证
 
-以下内容同步自游戏提交 [`0f03e40`](https://github.com/renrencodex/renrenmmo/blob/0f03e4027cf7209b1a3fca2db537f97ff4fc118c/THIRD_PARTY_NOTICES.md)。文内相对路径均位于游戏仓库。介绍站的图片来源见[素材来源](SOURCES.md)。
+以下内容同步自游戏提交 [`3647da6`](https://github.com/renrencodex/renrenmmo/blob/3647da6d5f8168dac8b62bef7fcfe5641702ee61/THIRD_PARTY_NOTICES.md)。文内相对路径均位于游戏仓库。介绍站的图片来源见[素材来源](SOURCES.md)。
 
 仓库根目录的 Apache License 2.0 适用于本项目原创代码、原创界面素材和合成声效实现。以下第三方内容继续适用各自的授权。
 
