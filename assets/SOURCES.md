@@ -20,4 +20,4 @@
 
 ## 联系方式图片
 
-`public/assets/contact/author-wechat.jpg` 和 `wechat-group.jpg` 取自同一游戏提交的 `docs/images/`。交流群二维码会过期，页面提示先添加作者个人微信。介绍站保留原图供手机用户打开查看。
+`public/assets/contact/` 中的 `author-wechat.jpg` 和 `wechat-group.jpg` 与游戏仓库 `docs/images/` 中的同名原图一致。微信群二维码随群邀请更新。二维码过期后，可先添加作者个人微信，请作者邀请入群。
