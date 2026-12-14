@@ -13,12 +13,17 @@ function indexEntries(): Entry[] {
   const entries: Entry[] = [];
   let chapter = '';
   let topic = '';
-  for (const element of document.querySelectorAll<HTMLElement>('[data-guide] :is(h2[id], h3[id], tbody tr[id])')) {
+  for (const element of document.querySelectorAll<HTMLElement>('[data-guide] :is(h2[id], h3[id], p[id], tbody tr[id])')) {
     const text = element.textContent?.trim() ?? '';
     if (element.tagName === 'H2' || element.tagName === 'H3') {
       if (element.tagName === 'H2') { chapter = text; topic = ''; }
       else { topic = text; }
       entries.push({ id: element.id, name: text, context: element.tagName === 'H2' ? '章节' : chapter, text });
+      continue;
+    }
+    const context = [chapter, topic].filter(Boolean).join(' / ');
+    if (element.tagName === 'P') {
+      entries.push({ id: element.id, name: text.length > 28 ? text.slice(0, 28) + '…' : text, context, text });
       continue;
     }
     const [first, second] = (element as HTMLTableRowElement).cells;
@@ -28,7 +33,7 @@ function indexEntries(): Entry[] {
       const detail = second?.textContent?.trim() ?? '';
       name = `${label} ${name}${detail && !/^\d/.test(detail) ? ' · ' + detail : ''}`;
     }
-    entries.push({ id: element.id, name, context: [chapter, topic].filter(Boolean).join(' / '), text });
+    entries.push({ id: element.id, name, context, text });
   }
   return entries;
 }
@@ -47,7 +52,10 @@ export default function CatalogTools({ chapters }: { chapters: string[] }) {
     setOpen(Boolean(term));
     if (!term) { setMatches([]); return; }
     const entries = index.current ??= indexEntries();
-    const names = entries.filter(entry => normalize(entry.name).includes(term));
+    // 物品名和章节名优先，避免简介里的同名词抢走回车跳转。
+    const names = entries.filter(entry => normalize(entry.name).includes(term))
+      .sort((a, b) => Number(normalize(b.name) === term) - Number(normalize(a.name) === term)
+        || Number(a.id.startsWith('说明-')) - Number(b.id.startsWith('说明-')));
     const details = entries.filter(entry => !normalize(entry.name).includes(term) && normalize(entry.text).includes(term));
     setMatches([...names, ...details]);
   }
@@ -61,7 +69,7 @@ export default function CatalogTools({ chapters }: { chapters: string[] }) {
       <label htmlFor="guide-search">搜索图鉴</label>
       <div className="search-field">
         <span className="search-icon" aria-hidden="true"/>
-        <input id="guide-search" type="search" ref={input} autoComplete="off" placeholder="搜索名称或属性"
+        <input id="guide-search" type="search" ref={input} autoComplete="off" placeholder="搜索物品、地点或规则"
           value={query} onChange={event => search(event.target.value)} onFocus={() => { if (query.trim()) setOpen(true); }}
           onKeyDown={event => {
             if (event.key === 'Enter' && !event.nativeEvent.isComposing && open && matches[0]) {

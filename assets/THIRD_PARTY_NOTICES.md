@@ -1,12 +1,16 @@
 # 第三方内容与许可证
 
-以下内容同步自游戏提交 [`3647da6`](https://github.com/renrencodex/renrenmmo/blob/3647da6d5f8168dac8b62bef7fcfe5641702ee61/THIRD_PARTY_NOTICES.md)。文内相对路径均位于游戏仓库。介绍站的图片来源见[素材来源](SOURCES.md)。
+以下内容同步自游戏提交 [`38ad85f`](https://github.com/renrencodex/renrenmmo/blob/38ad85f5f1fd0b96481815209fc3975e38905d39/THIRD_PARTY_NOTICES.md)。文内路径均位于游戏仓库。介绍站的图片来源见[素材来源](SOURCES.md)。
 
 仓库根目录的 Apache License 2.0 适用于本项目原创代码、原创界面素材和合成声效实现。以下第三方内容继续适用各自的授权。
 
 ## Quaternius 素材
 
-六种人物身体、32 种发型、38 段人物动画、精选自然模型、动物、怪物、蒙皮服装以及全部三维道具和装备模型来自 Quaternius，并依据 CC0 1.0 Universal 提供。自然模型包括树木、岩石、灌木、蘑菇和花草；动物与怪物包括狼、蛮牛、软泥、菇怪、幽魂、恶魔和巨龙；道具和装备包括金币、药水、剑斧锤盾、手枪、男女农夫与游侠服装、食物、钥匙、书卷、器皿、旅行用品、战技徽记、冒险者告示牌、宝箱、营火和村庄摊位：
+六种人物身体、32 种发型、38 段基础人物动画、精选自然模型、动物、怪物、蒙皮服装以及全部三维道具和装备模型来自 Quaternius，并依据 CC0 1.0 Universal 提供。自然模型包括树木、岩石、灌木、蘑菇和花草；动物与怪物包括狼、蛮牛、软泥、菇怪、幽魂、恶魔和巨龙；道具和装备包括金币、药水、剑斧锤盾、手枪、男女农夫与游侠服装、食物、钥匙、书卷、器皿、旅行用品、战技徽记、冒险者告示牌、宝箱、营火和村庄摊位：
+
+[角色增强贴图](https://github.com/renrencodex/renrenmmo/blob/38ad85f5f1fd0b96481815209fc3975e38905d39/packages/client/public/models/surfaces-v1/manifest.json)来自 Universal Base Characters 与 Modular Character Outfits - Fantasy。服装贴图经缩放和 WebP 压缩，皮肤使用原法线、粗糙度和从原始身体网格烘焙的局部环境遮蔽。
+
+[地表与足印](https://github.com/renrencodex/renrenmmo/blob/38ad85f5f1fd0b96481815209fc3975e38905d39/packages/client/src/assets/landscape/ground-manifest.json)使用 Universal Base Characters 的标准男性基础脚部和 Modular Character Outfits - Fantasy 的游侠靴底绑定网格提取压痕。林下落叶使用 Stylized Nature MegaKit 的 `Leaves_NormalTree.png` 透明通道。坡度由项目现有的草地、泥土和石板颜色图计算。
 
 - [Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html)
 - [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html)
@@ -43,3 +47,9 @@ TextureCan 的[许可说明](https://www.texturecan.com/terms/)声明资源采�
 ## 软件依赖
 
 项目依赖列在各 `package.json` 和 `pnpm-lock.yaml` 中。依赖包适用其各自许可证，安装后的许可证文本由包管理器保留在对应软件包中。
+
+## 人人大陆持械动作
+
+可选的持杖待机、持杖奔跑（`Staff_Run`）、法杖施法和双手斧锤动作来自人人大陆素材库的 `generated/animations/Staff/` 和 `generated/animations/TwoHandAxe/`。本项目按角色骨架适配、裁剪并压缩了片段。公开仓库保留构建脚本和[来源、版本摘要与动作清单](https://github.com/renrencodex/renrenmmo/blob/38ad85f5f1fd0b96481815209fc3975e38905d39/packages/client/combat-manifest.json)。动作包单独存放在本机的 `local-assets/combat/`，完整游戏构建按清单加载到 `dist/models/combat/`。未安装时游戏使用 Quaternius 基础动作。
+
+素材库随附的《人人大陆》游戏素材版权与商业使用许可协议（`renrenmmo-3dview/版权协议.md`，版本 1.0）将新增原创动作列为人人大陆和人人Codex的专有内容。项目代码的 Apache-2.0 和第三方素材的 CC0 声明不涵盖这部分原创动作。使用与分发请核对素材库协议和相应授权文件。

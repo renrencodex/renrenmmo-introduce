@@ -3,16 +3,16 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Markdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { catalogHref, catalogSections, monsterPortraits } from '../../../lib/catalog.mjs';
+import { catalogHref, catalogRowId, catalogSections, monsterPortraits } from '../../../lib/catalog.mjs';
 import { CATALOG_PATH, CATALOG_SOURCE, GAME_FACTS, GAME_VERSION, INTRO_PATH } from '../../../lib/game-release.mjs';
 import CatalogTools from './catalog-tools';
 import './catalog.css';
 
 const title = '玩家图鉴｜人人大陆｜人人Codex';
-const description = `《人人大陆》${GAME_VERSION}玩家图鉴。比较战士与法师、法术、七套防具、随机词条、仓库扩容、公共首领掉落和铁匠配方。`;
+const description = `《人人大陆》${GAME_VERSION}玩家图鉴。查找七桥河谷的怪物与首领，对比 ${GAME_FACTS.weapons} 件主手武器、${GAME_FACTS.equipmentSets} 套防具、强化费用和符文效果。`;
 export const metadata: Metadata = {
   title, description, alternates: { canonical: CATALOG_PATH },
-  openGraph: { title, description, url: CATALOG_PATH, images: ['/assets/share.webp'] },
+  openGraph: { title, description, url: CATALOG_PATH, images: ['/assets/login-landscape.webp'] },
 };
 
 const portraits = [
@@ -20,6 +20,18 @@ const portraits = [
   { file: 'ancientDragon-25', level: 25, name: '进化巨龙' },
   { file: 'ancientDragon-30', level: 30, name: '金鳞巨龙' },
 ];
+
+// 保留旧版玩家分享的章节地址。
+const oldSections = new Map([
+  ['南三桥远古巨龙', '中桥远古巨龙'],
+  ['北二桥物资争夺', '北桥物资争夺'],
+  ['铁匠强化', '铁匠配方'],
+]);
+
+function LegacyAnchor({ title }: { title: string }) {
+  const id = oldSections.get(title);
+  return id ? <span id={id} className="legacy-anchor" aria-hidden="true"/> : null;
+}
 
 function Chapter({ title, markdown }: { title: string; markdown: string }) {
   const lines = markdown.split('\n');
@@ -29,11 +41,15 @@ function Chapter({ title, markdown }: { title: string; markdown: string }) {
     return topic;
   });
   return <section className="guide-chapter" aria-labelledby={title}>
-    <h2 id={title} tabIndex={-1}>{title}</h2>
+    <h2 id={title} tabIndex={-1}><LegacyAnchor title={title}/>{title}</h2>
     <Markdown remarkPlugins={[remarkGfm]} urlTransform={href => defaultUrlTransform(catalogHref(href))} components={{
       h3({ children, node }) {
         const name = lines[(node?.position?.start.line ?? 1) - 1].replace(/^###\s+/, '').trim();
-        return <h3 id={name} tabIndex={-1}>{children}</h3>;
+        return <h3 id={name} tabIndex={-1}><LegacyAnchor title={name}/>{children}</h3>;
+      },
+      p({ children, node }) {
+        const line = node?.position?.start.line;
+        return <p id={line ? `说明-${title}-${line}` : undefined} tabIndex={-1}>{children}</p>;
       },
       table({ children, node }) {
         const start = (node?.position?.start.line ?? 1) - 1;
@@ -55,7 +71,7 @@ function Chapter({ title, markdown }: { title: string; markdown: string }) {
       },
       tr({ children, node }) {
         const row = node?.position?.start.line;
-        return <tr id={row ? `条目-${title}-${row}` : undefined} tabIndex={-1}>{children}</tr>;
+        return <tr id={row ? catalogRowId(title, topics[row - 1], lines[row - 1], row) : undefined} tabIndex={-1}>{children}</tr>;
       },
     }}>{markdown}</Markdown>
   </section>;
@@ -76,15 +92,15 @@ export default function CatalogPage() {
       <div className="catalog-cover"><div className="catalog-wrap cover-grid">
         <div className="cover-copy"><p className="cover-edition">裂隙余烬 <span/> {GAME_VERSION}</p>
           <h1>玩家图鉴</h1>
-          <p>从战士与法师到七套防具，逐项比较战技、法术、随机词条、首领掉落与打造材料。</p>
+          <p>查两岸怪物的出没地，对比战士与法师的武器、套装和符文，算一算下次强化要花多少金币。</p>
           <dl className="cover-stats">
             <div><dt>物品</dt><dd>{GAME_FACTS.items} <small>种</small></dd></div>
+            <div><dt>主手武器</dt><dd>{GAME_FACTS.weapons} <small>件</small></dd></div>
             <div><dt>防具套装</dt><dd>{GAME_FACTS.equipmentSets} <small>套</small></dd></div>
-            <div><dt>铁匠配方</dt><dd>{GAME_FACTS.recipes} <small>条</small></dd></div>
           </dl>
         </div>
         <figure className="dragon-plate">
-          <figcaption><span>中桥远古巨龙</span><a href="#中桥远古巨龙">掉落表 <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption><span>南三桥远古巨龙</span><a href="#南三桥远古巨龙">掉落表 <span aria-hidden="true">↗</span></a></figcaption>
           <div className="dragon-stages">{portraits.map(({ file, level, name }) =>
             <div key={file}><img src={`/assets/catalog/${file}.webp`} width="256" height="256" alt={`${level} 级${name}的游戏头像`}/>
               <p><small>{level} 级</small><b>{name}</b></p>
@@ -94,6 +110,10 @@ export default function CatalogPage() {
       <div className="catalog-wrap catalog-body">
         <CatalogTools chapters={sections.map(section => section.title)}/>
         <article className="guide-entries" data-guide="" aria-label="玩家图鉴正文">
+          <nav className="guide-shortcuts" aria-label="图鉴速查">
+            <a href="#武器-荒牙月斧">荒牙月斧</a><a href="#武器-初星法杖">初星法杖</a>
+            <a href="#找怪路线">找怪路线</a><a href="#阶级套装单件">套装单件</a><a href="#装备词条与符文">符文</a><a href="#铁匠强化">强化</a>
+          </nav>
           <p className="table-hint">宽表可左右滑动，第一列始终可见。</p>
           {sections.map(section => <Chapter key={section.title} {...section}/>)}
         </article>
