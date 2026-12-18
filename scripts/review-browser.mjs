@@ -43,11 +43,18 @@ async function checkCatalog(page, mobile, name, homepageTargets) {
   await result.click();
   assert.match(await page.locator(':target').innerText(), /龙息手铳.*传奇/s);
   for (const [term, expected] of [
-    ['荒牙月斧', /荒牙月斧.*240／48.*商店/s],
-    ['初星法杖', /初星法杖.*80／15.*商店/s],
+    ['荒牙月斧', /荒牙月斧.*战士.*240 \/ 48/s],
+    ['初星法杖', /初星法杖.*法师.*80 \/ 15/s],
+    ['见习佩剑', /见习佩剑.*骑士.*80 \/ 16/s],
+    ['白蜡短弓', /白蜡短弓.*游侠.*80 \/ 16/s],
     ['曜龙头冠', /曜龙头冠.*曜龙.*25.*布甲.*44/s],
+    ['大元帅·逐日皮帽', /大元帅·逐日皮帽.*游侠.*30.*大元帅.*皮甲/s],
+    ['红宝石Ⅲ', /红宝石Ⅲ.*力量 \+3/s],
+    ['威慑符文Ⅱ', /威慑符文Ⅱ.*仇恨 \+20%/s],
+    ['铁心洲', /铁心洲争矿/],
+    ['林场与野外营火', /^林场与野外营火$/],
     ['威慑', /威慑.*30%/s],
-    ['嘲讽', /嘲讽.*巨龙免疫/s],
+    ['群体嘲讽', /群体嘲讽.*巨龙和玩家免疫/s],
     ['横屏在左半屏', /手机操作.*摇杆/s],
     ['每周悬赏', /^每周悬赏$/],
   ]) {
@@ -89,7 +96,7 @@ async function checkCatalog(page, mobile, name, homepageTargets) {
         && Math.abs(pinned.getBoundingClientRect().left - before) < 2 && window.scrollX === 0;
     }));
   }
-  for (const id of ['中桥远古巨龙', '铁匠配方', '北桥物资争夺']) {
+  for (const id of ['中桥远古巨龙', '铁匠配方', '北桥物资争夺', '阶级套装单件', '法师魔铳']) {
     await page.evaluate(id => { window.location.hash = id; }, id);
     assert.ok(await page.locator(':target').evaluate(el => el.parentElement.getBoundingClientRect().top >= 0
       && el.parentElement.getBoundingClientRect().top < innerHeight));
@@ -117,7 +124,7 @@ try {
   await page.evaluate(()=>{window.__denyCopy=true});await copy.click();assert.equal(await copy.innerText(),'请选中文字复制');
   await page.getByRole('button',{name:'步骤 3'}).click();assert.match(await page.locator('.flow-result').innerText(),/服务器/);
   await page.locator('.nodes button').last().click();assert.match(await page.locator('.node-detail').innerText(),/Redis/);
-  for (const [place, target] of [['南部哨站', '找怪路线'], ['北二桥', '北二桥物资争夺'], ['南三桥', '南三桥远古巨龙'], ['中桥', '七桥河谷']]) {
+  for (const [place, target] of [['南部哨站', '找怪路线'], ['北二桥', '北二桥物资争夺'], ['铁心洲', '铁心洲争矿'], ['南三桥', '南三桥远古巨龙'], ['中桥', '七桥河谷']]) {
     const choice = page.getByRole('button', { name: place, exact:true });
     await choice.click();
     assert.equal(await choice.getAttribute('aria-pressed'), 'true');
@@ -132,16 +139,16 @@ try {
   }
   await page.locator('.shop a').first().click();
   await page.waitForURL(url => decodeURIComponent(url.hash) === '#武器-荒牙月斧');
-  assert.match(await page.locator(':target').innerText(), /荒牙月斧.*240／48/s);
+  assert.match(await page.locator(':target').innerText(), /荒牙月斧.*240 \/ 48/s);
   await page.goBack({waitUntil:'networkidle'});
   const trigger=page.locator('.gallery button').first();await trigger.click();
-  await page.getByRole('dialog',{name:'横穿中桥'}).waitFor();await page.keyboard.press('Escape');
+  await page.getByRole('dialog',{name:'铁心洲的黄昏'}).waitFor();await page.keyboard.press('Escape');
   assert.equal(await page.locator('dialog').isVisible(),false);assert.equal(await trigger.evaluate(el=>el===document.activeElement),true);
   if(mobile){await page.locator('.mobile-nav summary').click();await page.locator('.mobile-nav a[href="#start"]').click();assert.equal(await page.locator('.mobile-nav').getAttribute('open'),null)}
   await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:`artifacts/review-${name}.png`,fullPage:true});
   const homepageTargets = await page.locator(`a[href^="${CATALOG_PATH}#"]`)
     .evaluateAll(links => links.map(link => decodeURIComponent(link.hash.slice(1))));
-  await checkCatalog(page, mobile, name, [...homepageTargets, '找怪路线', '北二桥物资争夺', '南三桥远古巨龙']);
+  await checkCatalog(page, mobile, name, [...homepageTargets, '找怪路线', '北二桥物资争夺', '铁心洲争矿', '南三桥远古巨龙']);
   assert.deepEqual(errors,[]);
   reports.push({name,overflow:false,errors,copy:'成功、切换、拒绝分支通过',dialog:'标题、关闭、焦点返回通过',catalog:'搜索、章节、刷新、头像和表格通过'});await context.close();
  }

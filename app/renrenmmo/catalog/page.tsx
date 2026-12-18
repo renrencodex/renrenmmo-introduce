@@ -9,7 +9,7 @@ import CatalogTools from './catalog-tools';
 import './catalog.css';
 
 const title = '玩家图鉴｜人人大陆｜人人Codex';
-const description = `《人人大陆》${GAME_VERSION}玩家图鉴。查找七桥河谷的怪物与首领，对比 ${GAME_FACTS.weapons} 件主手武器、${GAME_FACTS.equipmentSets} 套防具、强化费用和符文效果。`;
+const description = `《人人大陆》${GAME_VERSION}玩家图鉴。查找怪物、矿脉与林场，对比四职业技能、${GAME_FACTS.weapons} 件主手武器、${GAME_FACTS.equipmentSets} 套防具、宝石与符文。`;
 export const metadata: Metadata = {
   title, description, alternates: { canonical: CATALOG_PATH },
   openGraph: { title, description, url: CATALOG_PATH, images: ['/assets/login-landscape.webp'] },
@@ -23,14 +23,18 @@ const portraits = [
 
 // 保留旧版玩家分享的章节地址。
 const oldSections = new Map([
-  ['南三桥远古巨龙', '中桥远古巨龙'],
-  ['北二桥物资争夺', '北桥物资争夺'],
-  ['铁匠强化', '铁匠配方'],
+  ['南三桥远古巨龙', ['中桥远古巨龙']],
+  ['北二桥物资争夺', ['北桥物资争夺']],
+  ['铁匠强化', ['铁匠配方']],
+  ['主手属性对照', ['剑', '斧', '锤', '手枪', '法师魔铳', '法师法杖']],
+  ['远程武器强化', ['法师武器强化']],
+  ['盾牌与护甲', ['盾牌', '布甲', '皮甲', '板甲', '拾荒者（布皮混搭）']],
+  ['职业散件', ['阶级套装', '整套比较']],
+  ['职业散件与军装单件', ['阶级套装单件']],
 ]);
 
 function LegacyAnchor({ title }: { title: string }) {
-  const id = oldSections.get(title);
-  return id ? <span id={id} className="legacy-anchor" aria-hidden="true"/> : null;
+  return oldSections.get(title)?.map(id => <span key={id} id={id} className="legacy-anchor" aria-hidden="true"/>);
 }
 
 function Chapter({ title, markdown }: { title: string; markdown: string }) {
@@ -92,7 +96,7 @@ export default function CatalogPage() {
       <div className="catalog-cover"><div className="catalog-wrap cover-grid">
         <div className="cover-copy"><p className="cover-edition">裂隙余烬 <span/> {GAME_VERSION}</p>
           <h1>玩家图鉴</h1>
-          <p>查两岸怪物的出没地，对比战士与法师的武器、套装和符文，算一算下次强化要花多少金币。</p>
+          <p>查两岸怪物和铁心洲矿脉的位置，对比战士、骑士、法师和游侠的技能与装备，看看下一次强化该用金币还是锻铁锭。</p>
           <dl className="cover-stats">
             <div><dt>物品</dt><dd>{GAME_FACTS.items} <small>种</small></dd></div>
             <div><dt>主手武器</dt><dd>{GAME_FACTS.weapons} <small>件</small></dd></div>
@@ -111,8 +115,9 @@ export default function CatalogPage() {
         <CatalogTools chapters={sections.map(section => section.title)}/>
         <article className="guide-entries" data-guide="" aria-label="玩家图鉴正文">
           <nav className="guide-shortcuts" aria-label="图鉴速查">
-            <a href="#武器-荒牙月斧">荒牙月斧</a><a href="#武器-初星法杖">初星法杖</a>
-            <a href="#找怪路线">找怪路线</a><a href="#阶级套装单件">套装单件</a><a href="#装备词条与符文">符文</a><a href="#铁匠强化">强化</a>
+            <a href="#找怪路线">找怪路线</a><a href="#永久属性加点">加点</a><a href="#玩家战技">技能</a>
+            <a href="#主手属性对照">武器</a><a href="#职业散件与军装单件">防具</a><a href="#铁心洲争矿">争矿</a>
+            <a href="#林场与野外营火">林场</a><a href="#装备词条与符文">符文</a><a href="#铁匠强化">强化</a>
           </nav>
           <p className="table-hint">宽表可左右滑动，第一列始终可见。</p>
           {sections.map(section => <Chapter key={section.title} {...section}/>)}

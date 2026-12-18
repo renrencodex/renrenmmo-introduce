@@ -1,36 +1,41 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { CATALOG_PATH, GAME_FACTS, GAME_VERSION } from '../lib/game-release.mjs';
+import { CATALOG_PATH, GAME_FACTS, GAME_REVISION, GAME_VERSION } from '../lib/game-release.mjs';
 
 const map = { file: 'valley-map.webp', title: '七桥河谷全图', note: '按 M 或点击游戏右上角的小地图，放大查看营火、野外景点与路线。' };
 const gallery = [
-  { file: 'world.webp', title: '横穿中桥', note: '中桥宽 15 米，东西大道从这里连接石溪村和晨渡村。' },
-  { file: 'staff-run.jpg', title: '法师持杖奔跑', note: '持械动作包演示，同一段跑动在三种体型上的表现。' },
-  { file: 'mobile.webp', title: '手机上的羊皮纸地图', note: '在晨渡村打开地图，向北找物资，向南找巨龙。' },
+  { file: 'river-dusk.webp', title: '铁心洲的黄昏', note: '从北三桥登岛，河湾映出对岸的树影。过桥前先看看中央矿脉还有多久刷新。' },
+  { file: 'chop.webp', title: '林场伐木', note: '全职业自带青铜伐木斧。站定挥斧 4 秒收获一根原木，受伤会中断。' },
+  { file: 'home-night.webp', title: '夜幕下的石溪村', note: '黄昏时，村舍的灯光渐渐亮起。每小时第 45 分钟入夜，直到下一次整点日出。' },
 ];
 
-// 地图中心取自 1366 × 768 的实机截图，只展示正中 650 像素宽的卷轴。
+// 标记按 1140 × 720 原图取点，页面只展示正中 600 像素宽的卷轴。
 const routes = [
   {
     name: '中桥', heading: '从两岸村庄出发', level: '1–10 级',
     text: '石溪村在西，晨渡村在东。先跟着导师查狼群、采水样，再沿东西大道走向中桥。北一桥和南一桥附近都能找到火台与宝箱。',
-    points: [[683, 371]], link: '七桥河谷', action: '查看村庄与桥梁位置',
+    points: [[570, 346]], link: '七桥河谷', action: '查看村庄与桥梁位置',
   },
   {
     name: '南部哨站', heading: '在哨站西北找幽魂', level: '11–20 级',
-    text: '沿本村道路往南，找到同岸的边境哨站。13–15 级游荡幽魂在西岸（250，720）和东岸（760，730）附近出没。再往南走，可以找到骷髅幽魂。',
-    points: [[538, 486], [821, 492]], link: '找怪路线', action: '查全部怪物的刷新坐标',
+    text: '沿本村道路往南，找到同岸的边境哨站。13–15 级游荡幽魂在西岸（177，545）和东岸（536，545）附近出没。西境哨站以西、东境哨站以东还有骷髅幽魂。',
+    points: [[472, 503], [717, 503]], link: '找怪路线', action: '查全部怪物的刷新坐标',
   },
   {
     name: '北二桥', heading: '护送物资回本村', level: '15 级起',
     text: '击败遗迹守卫，站定 8 秒取货。首次取货和跨阵营夺取都会全服广播。请队友掩护，在 10 分钟内把物资交给本村导师，可获 60 金币和 10 功勋。',
-    points: [[683, 219]], link: '北二桥物资争夺', action: '查看护送与争夺规则',
+    points: [[570, 208]], link: '北二桥物资争夺', action: '查看护送与争夺规则',
+  },
+  {
+    name: '铁心洲', heading: '从北三桥登岛争矿', level: '需钢制矿镐',
+    text: '两岸各有一座主桥和一座小桥通往铁心洲。岛上五处精铁矿由全服共享，中央矿脉一次能采两份。采矿要站定 4 秒，记得让队友留意另一侧的桥头。',
+    points: [[570, 142]], link: '铁心洲争矿', action: '查矿脉产量和刷新时间',
   },
   {
     name: '南三桥', heading: '迎战封印的守护者', level: '首领 20–30 级',
     text: '沿河往南走到最后一座桥。看地面预警避开扇形吐息，跳跃躲过震地。巨龙免疫嘲讽，注意观察仇恨条，给队友留出调整站位的时间。',
-    points: [[683, 593]], link: '南三桥远古巨龙', action: '查看首领技能与掉落表',
+    points: [[570, 550]], link: '南三桥远古巨龙', action: '查看首领技能与掉落表',
   },
 ];
 
@@ -47,15 +52,15 @@ export default function RiverValley() {
   return <section id="world" className="section">
     <div className="valley">
       <div className="section-heading">
-        <p className="eyebrow">七桥河谷 · 1024 × 1024</p>
+        <p className="eyebrow">七桥河谷 · 724 × 724 米</p>
         <h2>一条河，两种守护方式</h2>
         <p>石溪守望想封闭遗迹，晨潮同盟想弄清封印为何失效。选一方加入战团，在八章主线里拼出灾变的经过。</p>
         <p>按 M 或点小地图展开羊皮卷。河谷有 24 处野外景点和 446 只常驻怪物，其中 80 只是精锐。</p>
       </div>
       <button className="valley-map" type="button" onClick={() => showPicture(map)} aria-label="放大七桥河谷地图">
-        <img src="/assets/valley-map.webp" width="1366" height="768" loading="lazy" alt="石溪村与晨渡村分列东西两岸，七座桥从北至南依次跨过河谷"/>
+        <img src="/assets/valley-map.webp" width="1140" height="720" loading="lazy" alt="石溪村与晨渡村分列两岸，七处渡口从北部的铁心洲延伸到南三桥"/>
         {route.points.map(([x, y]) => <span key={x} aria-hidden="true" className="map-ring"
-          style={{ left: ((x - 358) / 650) * 100 + '%', top: (y / 768) * 100 + '%' }}/>)}
+          style={{ left: ((x - 270) / 600) * 100 + '%', top: (y / 720) * 100 + '%' }}/>)}
       </button>
       <div className="valley-routes">
         <div className="route-choices" role="group" aria-label="选择河谷目的地">
@@ -70,7 +75,7 @@ export default function RiverValley() {
     </div>
 
     <div className="shop">
-      <div><p className="eyebrow">{GAME_VERSION} · 两村商店上新</p><h2>出发前，挑一件趁手的装备</h2>
+      <div><p className="eyebrow">两村商店 · 武器精选</p><h2>出发前，挑一件趁手的装备</h2>
         <p>找到红毯上的商人。未到穿戴等级也能提前购买，点击装备可查看图鉴中的完整属性。</p></div>
       <a href={CATALOG_PATH + '#武器-荒牙月斧'}>
         <span className="shop-icon axe" aria-hidden="true"/>
@@ -85,17 +90,17 @@ export default function RiverValley() {
     </div>
 
     <div className="features">
-      <article><h3>战士拉住敌人，法师远程施法</h3>
-        <p>战士的 {GAME_FACTS.warriorSkills} 项战技里，5 级学会的嘲讽能让普通怪和精锐转向自己 3 秒。法师有 {GAME_FACTS.mageSpells} 项法术，可用魔铳积攒星火，或持杖施法。两个职业都能翻滚和跳跃。</p>
-        <a href={CATALOG_PATH + '#玩家战技'}>战士战技</a> · <a href={CATALOG_PATH + '#法师职业与法术'}>法师法术</a>
+      <article><h3>四个职业，谁来守住前线？</h3>
+        <p>骑士举盾嘲讽，战士挥动双手武器破甲。法师持杖施法，游侠用弓箭、手枪或魔铳边跑边打。每个职业有六项主动技能、两项被动技能，都能跳跃和翻滚。</p>
+        <a href={CATALOG_PATH + '#玩家战技'}>对比四职业技能</a> · <a href={CATALOG_PATH + '#永久属性加点'}>永久加点</a>
       </article>
       <article><h3>从 {GAME_FACTS.equipmentSets} 套防具里选搭配</h3>
-        <p>战士和法师各有六套阶级防具，穿齐 2、4、5 件逐步解锁效果。喜欢收集战利品，可以穿拾荒者。3 件扩大拾取范围，5 件每拾取 6 次再得徽记和金币。</p>
-        <a href={CATALOG_PATH + '#阶级套装'}>套装效果与掉落率</a> · <a href={CATALOG_PATH + '#阶级套装单件'}>单件属性</a>
+        <p>每个职业有七档军装，穿上 2、4、5 件逐步解锁效果。拾荒者套装四职业通用，穿 3 件就能扩大拾取范围。野怪掉落的职业散件有两个符文孔，不带套装效果。</p>
+        <a href={CATALOG_PATH + '#军衔套装'}>军装要求</a> · <a href={CATALOG_PATH + '#职业散件与军装单件'}>单件属性</a>
       </article>
       <article><h3>强化装备，镶嵌符文</h3>
-        <p>把装备放进行囊，在本村铁匠处花金币强化至最高 +10。词条来自 {GAME_FACTS.runeKinds} 种符文。每次刻符文三选一，在背包里免费拆装。想替队友吸引敌人，可以选威慑。</p>
-        <a href={CATALOG_PATH + '#铁匠强化'}>强化成功率</a> · <a href={CATALOG_PATH + '#装备词条与符文'}>符文效果</a>
+        <p>在铁匠处花金币强化装备，最高 +10。主手武器还可以用锻铁锭保证强化成功，再镶一颗属性宝石。装备词条来自 {GAME_FACTS.runeKinds} 种符文，可在背包里免费拆装。</p>
+        <a href={CATALOG_PATH + '#铁匠强化'}>强化成功率</a> · <a href={CATALOG_PATH + '#宝石切割'}>宝石</a> · <a href={CATALOG_PATH + '#装备词条与符文'}>符文效果</a>
       </article>
       <article><h3>先建队，再招募</h3>
         <p>在头像下创建队伍，发布招募，每队最多 4 人，队友来自同一阵营。附近队友可给造成伤害的玩家带来最高 15% 经验加成。普通怪掉落先到先得，精锐战利品和巨龙装备可随机分配或全员拾取。</p>
@@ -133,15 +138,14 @@ export default function RiverValley() {
     <p className="rule">野外 PvP 战败保留穿戴装备、背包装备和仓库财物。随身金币掉落 10%（最多 100 金），普通补给至多掉一种、最多 2 个。击杀者优先拾取 30 秒。被怪物击倒时保留全部财物。</p>
 
     <div className="release-notes" id="updates" aria-label="近期版本更新">
-      <p className="eyebrow">近期版本更新</p>
+      <p className="eyebrow">近期版本更新 · <a href={`https://github.com/renrencodex/renrenmmo/blob/${GAME_REVISION}/docs/RELEASE_NOTES.md`}>完整版本说明 ↗</a></p>
       <div className="release-grid">
-        <article><p>v0.28.0 – {GAME_VERSION}</p><h3>看见每一次落脚</h3>
-          <p>双手斧锤和持杖奔跑有了专用动作。草地、泥路和湿岸能留下脚印。普通怪脱战 3 秒后开始回血，精锐要等 5 秒。手机上的冒险日志、队伍和聊天栏更紧凑。</p>
-          <p>两村商人开始售卖初星法杖和荒牙月斧。使用补给后，射击、换弹和施法需等 0.8 秒。</p></article>
-        <article><p>v0.25 – v0.27</p><h3>七座桥串起两岸</h3>
-          <p>调整 1–30 级成长与装备属性。目标框显示怪物在攻击谁，承伤也能计入战斗贡献。新版羊皮纸地图标出新手区、精锐和哨站，护送物资去北二桥，挑战巨龙去南三桥。</p></article>
-        <article><p>v0.22 – v0.24</p><h3>职业与小队有了新选择</h3>
-          <p>加入鼠标双技能、手机横屏摇杆、法师套装和七阶魔铳与法杖。铁匠提供强化与符文服务。玩家可以先建队再招募伙伴，设置掉落分配方式，一起完成每周悬赏。</p></article>
+        <article><p>{GAME_VERSION} · 2026 年 12 月 18 日 16:43（北京时间）</p><h3>登录前先看更新</h3>
+          <p>登录、注册或继续游戏时，都能看到版本摘要和上线时间。手机竖屏在账号框上方查看，横屏时与登录框并排。刷新页面即可，原有进度和采集冷却保留。</p></article>
+        <article><p>v1.12.0 – v1.15.0</p><h3>日落前，在林场点一堆火</h3>
+          <p>全服每小时经历一次<a href={CATALOG_PATH + '#河谷昼夜'}>昼夜交替</a>。在林场把一根原木劈成两份木柴，用一份就能让<a href={CATALOG_PATH + '#林场与野外营火'}>野外营火</a>燃烧 10 分钟。两阵营都能在火边休息，生命回满后自动结束休息。</p></article>
+        <article><p>v1.10.0 – v1.11.0</p><h3>带上钢镐，渡河争矿</h3>
+          <p>先在岸边采铁矿石，炼出 6 个锻铁锭升级矿镐。再从北三桥登上<a href={CATALOG_PATH + '#铁心洲争矿'}>铁心洲</a>，抢在对手之前采集精铁矿，回村精雕符文。</p></article>
       </div>
     </div>
     <div className="gallery">{gallery.map(image =>
@@ -150,7 +154,7 @@ export default function RiverValley() {
         <span>{image.title}<small>查看大图 ↗</small></span>
       </button>)}
     </div>
-    <p className="caption">画面取自游戏开发环境。地图截图记录了七桥河谷开放时的界面，持杖动作来自新版角色预览。</p>
+    <p className="caption">实机画面取自开发环境：铁心洲河湾、林场伐木与石溪村夜景。</p>
     <dialog aria-labelledby="gallery-title" ref={dialog} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       <button className="dialog-close" onClick={() => dialog.current?.close()} aria-label="关闭图片">关闭</button>
       <h2 id="gallery-title">{picture?.title}</h2>

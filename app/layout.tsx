@@ -3,7 +3,7 @@ import { GAME_VERSION, INTRO_PATH } from '../lib/game-release.mjs';
 import './style.css';
 
 const title = '人人大陆｜奇幻冒险3D网页MMO｜人人Codex';
-const description = `跟随《裂隙余烬》的故事探索七桥河谷，组队护送物资、挑战南三桥巨龙。查阅${GAME_VERSION}玩家图鉴，对比职业、装备与符文，在人人Codex学习开发页游。`;
+const description = `《人人大陆》${GAME_VERSION}：探索昼夜交替的七桥河谷，到林场伐木、登铁心洲争矿、组队挑战南三桥巨龙。查阅四职业技能与装备图鉴，在人人Codex学习开发页游。`;
 export const metadata: Metadata = {
   metadataBase: new URL('https://renrencodex.com'),
   title, description,

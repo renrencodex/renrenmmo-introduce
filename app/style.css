@@ -63,7 +63,7 @@ body{margin:0}
   justify-self: center;
   position: relative;
   width: min(100%, 490px);
-  aspect-ratio: 650 / 768;
+  aspect-ratio: 600 / 720;
   padding: 0;
   border: 0;
   box-shadow: 0 12px 38px #060a0780;
@@ -80,7 +80,7 @@ body{margin:0}
   box-shadow: 0 0 0 2px #ffedac, inset 0 0 0 1px #fff1bc, 0 2px 8px #61240499;
 }
 .world-page .valley-routes { grid-area: routes; }
-.world-page .route-choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.world-page .route-choices { display: grid; grid-template-columns: 1fr 1.35fr repeat(3, 1.1fr); gap: 6px; }
 .world-page .route-choices button {
   min-height: 44px;
   border: 1px solid #7d704d;
@@ -117,7 +117,7 @@ body{margin:0}
   .world-page .shop > div { grid-column: 1 / -1; }
   .world-page .valley { grid-template-areas: "intro intro" "routes map"; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
   .world-page .valley-routes { align-self: center; }
-  .world-page .route-choices { font-size: .9rem; }
+  .world-page .route-choices { gap: 4px; font-size: .875rem; }
 }
 @media (max-width: 740px) {
   .world-page .valley { grid-template-areas: "intro" "map" "routes"; grid-template-columns: 1fr; padding: 24px 0; background: none; }
@@ -127,6 +127,6 @@ body{margin:0}
   .world-page .shop a { padding: 18px; }
 }
 @media (max-width: 360px) {
-  .world-page .route-choices { gap: 3px; font-size: .82rem; }
+  .world-page .route-choices { gap: 3px; font-size: .8rem; }
   .world-page .shop-icon { width: 52px; height: 52px; }
 }
